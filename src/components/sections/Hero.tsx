@@ -1,110 +1,116 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
 import Link from "next/link";
+import { ArrowUpRight, Play } from "lucide-react";
 
-const WORDS = ["CREATE", "INNOVATE", "BUILD", "DESIGN"];
+const PROOF_METRICS = [
+  { value: "700+", label: "Monthly Video Capacity", detail: "In-house cinema & AI studio" },
+  { value: "150+", label: "In-House Specialists", detail: "Directors, strategists & engineers" },
+  { value: "48 hrs", label: "Rapid Reel Turnaround", detail: "Script to final color grade" },
+  { value: "5.0 / 5", label: "Google Verified Rating", detail: "Sector 77, Noida HQ · Open 24h" },
+];
 
 export function Hero() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  // Typewriter state
-  const [currentWordIndex, setCurrentWordIndex] = useState(0);
-  const [currentText, setCurrentText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const typingSpeed = isDeleting ? 75 : 150;
-    const word = WORDS[currentWordIndex];
-
-    if (!isDeleting && currentText === word) {
-      const timeout = setTimeout(() => setIsDeleting(true), 2500); // Pause when word is fully typed
-      return () => clearTimeout(timeout);
-    }
-    if (isDeleting && currentText === "") {
-      const timeout = setTimeout(() => {
-        setIsDeleting(false);
-        setCurrentWordIndex((prev) => (prev + 1) % WORDS.length);
-      }, 50);
-      return () => clearTimeout(timeout);
-    }
-
-    const timeout = setTimeout(() => {
-      setCurrentText((prev) =>
-        isDeleting ? prev.slice(0, -1) : word.slice(0, prev.length + 1)
-      );
-    }, typingSpeed);
-
-    return () => clearTimeout(timeout);
-  }, [currentText, isDeleting, currentWordIndex]);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Intro animations
-      gsap.from(".hero-element", {
-        y: 30,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.1,
-        ease: "power3.out",
-        delay: 0.2,
-      });
-    }, containerRef);
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section ref={containerRef} className="relative w-full h-screen overflow-hidden">
-      {/* Background Video */}
-      <video 
-        className="absolute inset-0 w-full h-full object-cover"
-        autoPlay
-        muted
-        loop
-        playsInline
-      >
-        <source src="/Qynt_Creatives_promotional_sequence_202608131259.mp4" type="video/mp4" />
-      </video>
-      
-      {/* Dark Overlay for readability */}
-      <div className="absolute inset-0 bg-black/60"></div>
+    <section className="relative w-full bg-[#09090b] pt-28 pb-16 lg:pt-36 lg:pb-24 border-b border-white/[0.08]">
+      <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
+        {/* Top Editorial Hero Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          {/* Left Copy Column */}
+          <div className="lg:col-span-6 flex flex-col justify-between py-2">
+            <div>
+              <p className="text-xs font-medium text-zinc-400 mb-5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span className="text-[#e61e32] font-semibold">Noida HQ</span>
+                <span aria-hidden="true">·</span>
+                <span>Delhi</span>
+                <span aria-hidden="true">·</span>
+                <span>Gurugram</span>
+                <span aria-hidden="true">·</span>
+                <span>Greater Noida</span>
+              </p>
 
-      {/* Content Container */}
-      <div className="absolute inset-0 max-w-[1400px] mx-auto px-8 flex flex-col justify-between pt-32 pb-16">
-        
-        {/* Top Left: Huge Text */}
-        <div className="hero-element min-h-[14rem] md:min-h-[26rem] flex flex-col justify-end pb-8">
-          <h1 className="text-8xl md:text-[14rem] font-bebas font-bold text-white leading-[0.9] tracking-tight drop-shadow-2xl">
-            WE <br className="hidden md:block" /> 
-            <span className="text-white drop-shadow-2xl">{currentText}</span>
-            <span className="animate-pulse text-primary font-bebas ml-2 drop-shadow-2xl">|</span>
-          </h1>
+              <h1 className="font-display font-bold text-white tracking-[-0.03em] leading-[1.04] text-[clamp(2.5rem,4.6vw,4.25rem)] max-w-2xl">
+                Creative production and digital growth built for Delhi NCR&apos;s boldest brands.
+              </h1>
+
+              <p className="mt-6 text-base md:text-lg text-zinc-400 leading-relaxed max-w-xl">
+                QYNT Creatives unites an in-house ad film studio, creator-led social media teams, and full-stack Next.js engineers to ship campaigns that capture attention and rank at the top of search.
+              </p>
+            </div>
+
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <Link
+                href="/#contact"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#e61e32] hover:bg-[#ff2e43] text-white text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0"
+              >
+                <span>Schedule Discovery Call</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+
+              <Link
+                href="/#showreel"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-white/15 hover:border-white/30 text-zinc-200 hover:text-white text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0"
+              >
+                <Play className="w-4 h-4 text-[#e61e32]" />
+                <span>Watch 2026 Showreel</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Dominant Visual Carrier (16:9 Cinema Frame) */}
+          <div className="lg:col-span-6 flex">
+            <div className="relative w-full min-h-[320px] lg:min-h-[460px] rounded-2xl overflow-hidden border border-white/[0.1] bg-[#121216]">
+              <video
+                className="w-full h-full object-cover"
+                autoPlay
+                muted
+                loop
+                playsInline
+                aria-label="QYNT Creatives promotional film sequence"
+              >
+                <source
+                  src="/Qynt_Creatives_promotional_sequence_202608131259.mp4"
+                  type="video/mp4"
+                />
+              </video>
+
+              {/* Measured Scrim for legible caption */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#09090b]/85 via-[#09090b]/15 to-transparent pointer-events-none" />
+
+              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+                <div>
+                  <p className="text-xs font-code text-zinc-300 uppercase tracking-wider">
+                    QYNT Studio Reel · 4K Master
+                  </p>
+                  <p className="text-sm font-medium text-white mt-0.5">
+                    Ad Films, AI Commercials & Brand Campaigns
+                  </p>
+                </div>
+                <Link
+                  href="/films"
+                  className="text-xs font-medium text-white hover:text-[#e61e32] transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1"
+                >
+                  <span>Explore Films</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Bottom Area */}
-        <div className="flex flex-col md:flex-row justify-between items-end gap-8 w-full">
-          
-          {/* Bottom Left: Button */}
-          <div className="hero-element flex-shrink-0">
-            <Link 
-              href="#ecosystem" 
-              className="px-6 py-3 bg-primary text-white font-bold rounded-[2px] text-xs uppercase tracking-widest font-space hover:bg-white hover:text-black transition-colors"
-            >
-              EXPLORE OUR ECOSYSTEM
-            </Link>
-          </div>
-
-          {/* Bottom Right: Text blocks */}
-          <div className="hero-element max-w-xl text-right flex flex-col gap-6">
-            <p className="text-white text-base md:text-xl font-light leading-snug">
-              <strong className="font-bold">QYNT</strong> blends <strong className="font-bold">AI-powered strategy</strong>, human storytelling, and <strong className="font-bold">unmatched scale</strong> to create work that breaks through the noise - across marketing campaigns, films, social media marketing, influencer marketing and digital IPs.
-            </p>
-            <p className="text-white text-base md:text-xl font-light leading-snug">
-              If you want work that moves culture, not just metrics, you&apos;ve come to the right place.
-            </p>
-          </div>
-
+        {/* Full-Width 4-Column Architectural Proof Strip */}
+        <div className="mt-12 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 border border-white/[0.08] rounded-2xl overflow-hidden bg-[#121216] divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08]">
+          {PROOF_METRICS.map((item) => (
+            <div key={item.label} className="p-6 lg:p-7 flex flex-col justify-between">
+              <span className="font-display font-bold text-3xl lg:text-4xl text-white tracking-tight tabular-nums">
+                {item.value}
+              </span>
+              <div className="mt-3">
+                <p className="text-sm font-semibold text-zinc-200">{item.label}</p>
+                <p className="text-xs text-zinc-500 mt-0.5">{item.detail}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

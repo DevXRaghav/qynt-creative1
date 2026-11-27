@@ -1,57 +1,36 @@
 "use client";
 
-import { motion } from "framer-motion";
-
 const TECH_STACK = [
-  "React.js", "Next.js", "Node.js", "TypeScript", "Python", 
-  "AWS", "Vercel", "PostgreSQL", "MongoDB", "Docker", "GraphQL", "Tailwind CSS"
+  "Next.js 16",
+  "React 19",
+  "TypeScript",
+  "Tailwind CSS",
+  "Node.js",
+  "PostgreSQL",
+  "Schema.org SEO",
+  "Vercel Edge",
+  "AWS Cloud",
+  "Docker",
+  "GraphQL",
+  "Python",
 ];
 
 export function DevStack() {
   return (
-    <section className="py-16 bg-[#020202] border-y border-[#00ffff]/10 overflow-hidden relative">
-      {/* Background Glow */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#020202] via-transparent to-[#020202] z-10 pointer-events-none" />
-      
-      <div className="flex flex-col items-center">
-        <p className="text-[#00ffff] font-mono tracking-[0.2em] uppercase text-[10px] font-bold mb-8">
-          POWERED BY MODERN TECHNOLOGIES
+    <section className="py-16 bg-[#09090b] border-b border-white/[0.08]">
+      <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
+        <p className="text-xs font-code text-zinc-500 uppercase tracking-wider mb-6">
+          Core Engineering Stack
         </p>
-
-        <div className="relative w-full flex overflow-hidden group">
-          {/* First loop */}
-          <motion.div
-            animate={{ x: ["0%", "-100%"] }}
-            transition={{
-              duration: 25,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-            className="flex flex-shrink-0 gap-16 px-8 items-center"
-          >
-            {TECH_STACK.map((tech, idx) => (
-              <span key={idx} className="text-2xl md:text-4xl font-bebas text-gray-700 tracking-wider hover:text-white transition-colors duration-300">
-                {tech}
-              </span>
-            ))}
-          </motion.div>
-
-          {/* Second loop (clone for seamless loop) */}
-          <motion.div
-            animate={{ x: ["0%", "-100%"] }}
-            transition={{
-              duration: 25,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-            className="flex flex-shrink-0 gap-16 px-8 items-center"
-          >
-            {TECH_STACK.map((tech, idx) => (
-              <span key={`clone-${idx}`} className="text-2xl md:text-4xl font-bebas text-gray-700 tracking-wider hover:text-white transition-colors duration-300">
-                {tech}
-              </span>
-            ))}
-          </motion.div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 border border-white/[0.08] rounded-2xl overflow-hidden bg-[#121216]">
+          {TECH_STACK.map((tech) => (
+            <div
+              key={tech}
+              className="h-14 px-4 flex items-center justify-center border-b border-r border-white/[0.06] text-sm font-medium text-zinc-300 hover:text-white transition-colors"
+            >
+              {tech}
+            </div>
+          ))}
         </div>
       </div>
     </section>

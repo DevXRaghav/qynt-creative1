@@ -1,94 +1,162 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 
-const categories = ["All", "Ad Films", "Content Series", "3D Films", "VFX", "Animation", "CG"];
+const CATEGORIES = ["All", "Ad Films", "AI Commercials", "Social Series", "3D & CGI"];
 
-const films = [
-  { id: 1, title: "THE FUTURE OF SPORT - NIKE GLOBAL", category: "Ad Films", year: "2024", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
-  { id: 2, title: "METAVERSE ODYSSEY", category: "3D Films", year: "2023", image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
-  { id: 3, title: "URBAN LEGENDS: THE DOCUSERIES", category: "Content Series", year: "2024", image: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
-  { id: 4, title: "NEON CITY OVERRIDE", category: "VFX", year: "2023", image: "https://images.unsplash.com/photo-1557672172-298e090bd0f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
-  { id: 5, title: "ECHOES OF TOMORROW", category: "Animation", year: "2022", image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
-  { id: 6, title: "SYNTHETIC REALITY", category: "CG", year: "2024", image: "https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+const FILMS = [
+  {
+    id: 1,
+    title: "QYNT Promotional Sequence — Flagship Brand Film",
+    category: "Ad Films",
+    year: "2026",
+    location: "Noida & Delhi",
+    mediaType: "video" as const,
+    src: "/Qynt_Creatives_promotional_sequence_202608131259.mp4",
+  },
+  {
+    id: 2,
+    title: "AI-Native Commercial Launch Spot",
+    category: "AI Commercials",
+    year: "2026",
+    location: "Gurugram",
+    mediaType: "video" as const,
+    src: "/Generated Video August 14, 2026 - 9_56PM.mp4",
+  },
+  {
+    id: 3,
+    title: "Multi-Division Studio Showreel Cut",
+    category: "Ad Films",
+    year: "2026",
+    location: "Noida HQ",
+    mediaType: "video" as const,
+    src: "/Video-31462.mp4",
+  },
+  {
+    id: 4,
+    title: "Creator Era High-Retention Social Reel",
+    category: "Social Series",
+    year: "2026",
+    location: "South Delhi",
+    mediaType: "video" as const,
+    src: "/Video-28440.mp4",
+  },
+  {
+    id: 5,
+    title: "Spatial 3D Product & Brand Centerpiece",
+    category: "3D & CGI",
+    year: "2026",
+    location: "Delhi NCR",
+    mediaType: "image" as const,
+    src: "/images/qynt_3d_centerpiece.png",
+  },
 ];
 
 export function FilmsGallery() {
   const [activeTab, setActiveTab] = useState("All");
 
-  const filteredFilms = activeTab === "All" ? films : films.filter(f => f.category === activeTab);
+  const filtered =
+    activeTab === "All"
+      ? FILMS
+      : FILMS.filter((film) => film.category === activeTab);
 
   return (
-    <section className="py-24 px-6 max-w-7xl mx-auto border-t border-white/5">
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
-        <div>
-          <h2 className="text-5xl md:text-7xl font-bebas tracking-wide text-white">
-            OUR <span className="text-primary">FILMS</span>
-          </h2>
-          <p className="text-gray-400 font-light text-sm max-w-sm mt-4">
-            A curated showcase of our most ambitious visual storytelling, CG, and live-action shoots.
-          </p>
-        </div>
-        
-        {/* Filters */}
-        <div className="flex flex-wrap gap-2 md:justify-end max-w-2xl">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveTab(cat)}
-              className={`px-4 py-2 rounded-full text-xs font-space uppercase tracking-wider border transition-all duration-300 hover-trigger ${
-                activeTab === cat 
-                  ? 'bg-primary border-primary text-white' 
-                  : 'bg-transparent border-white/20 text-gray-400 hover:border-white hover:text-white'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-      </div>
+    <section
+      id="films-gallery"
+      className="py-24 bg-[#09090b] border-b border-white/[0.08]"
+    >
+      <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <p className="text-xs font-code text-[#e61e32] uppercase tracking-wider mb-3">
+              Selected Productions
+            </p>
+            <h2 className="font-display font-bold text-3xl md:text-5xl text-white tracking-tight">
+              Our films in motion.
+            </h2>
+          </div>
 
-      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <AnimatePresence>
-          {filteredFilms.map((film) => (
-            <motion.div
-              layout
+          <div
+            role="tablist"
+            aria-label="Filter films by category"
+            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#121216] border border-white/[0.08] self-start lg:self-auto"
+          >
+            {CATEGORIES.map((cat) => {
+              const active = activeTab === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveTab(cat)}
+                  className={`px-3.5 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+                    active ? "bg-white text-[#09090b]" : "text-zinc-400 hover:text-white"
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filtered.map((film) => (
+            <article
               key={film.id}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.4 }}
-              className="group cursor-pointer hover-trigger"
+              className="group rounded-2xl border border-white/[0.08] bg-[#121216] overflow-hidden flex flex-col"
             >
-              <div className="relative aspect-video rounded-xl overflow-hidden mb-4 border border-white/10">
-                <img 
-                  src={film.image} 
-                  alt={film.title}
-                  className="w-full h-full object-cover filter grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
-                  <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-100">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white ml-1"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                  </div>
-                </div>
+              <div className="relative aspect-video w-full bg-black overflow-hidden border-b border-white/[0.06]">
+                {film.mediaType === "video" ? (
+                  <video
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    controls
+                    className="w-full h-full object-cover"
+                  >
+                    <source src={film.src} type="video/mp4" />
+                  </video>
+                ) : (
+                  <Image
+                    src={film.src}
+                    alt={film.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    referrerPolicy="no-referrer"
+                    className="object-contain p-4 bg-[#0d0d10]"
+                  />
+                )}
               </div>
-              <div className="flex justify-between items-start px-1">
-                <div>
-                  <h3 className="text-lg font-bebas tracking-wide text-white group-hover:text-primary transition-colors">{film.title}</h3>
-                  <p className="text-xs font-space uppercase tracking-widest text-gray-500 mt-1">{film.category}</p>
-                </div>
-                <span className="text-xs font-space text-gray-600">{film.year}</span>
-              </div>
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
 
-      <div className="flex justify-center mt-16">
-        <button className="px-8 py-3 bg-primary text-white font-bold rounded-[2px] hover:bg-white hover:text-black transition-colors duration-300 hover-trigger text-[10px] uppercase tracking-widest font-space">
-          View More
-        </button>
+              <div className="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <p className="text-xs text-zinc-500">
+                    {film.category} · {film.location} · {film.year}
+                  </p>
+                  <h3 className="font-display text-lg font-bold text-white mt-1.5 group-hover:text-[#e61e32] transition-colors">
+                    {film.title}
+                  </h3>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-12 flex justify-center">
+          <Link
+            href="/#contact"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-white/15 hover:border-white/35 text-sm font-medium text-white transition-colors"
+          >
+            <span>Request Private Full Reel & Rate Card</span>
+            <ArrowUpRight className="w-4 h-4 text-[#e61e32]" />
+          </Link>
+        </div>
       </div>
     </section>
   );

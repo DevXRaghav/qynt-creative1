@@ -1,61 +1,159 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Play } from "lucide-react";
+import { useRef, useState } from "react";
+import { Pause, Play, Volume2, VolumeX } from "lucide-react";
+
+const REELS = [
+  {
+    id: "master",
+    label: "Studio Master Reel",
+    division: "QYNT Creatives · 2026",
+    title: "Cross-division film, brand & digital showcase",
+    src: "/Video-31462.mp4",
+  },
+  {
+    id: "ai-films",
+    label: "AI Commercials",
+    division: "QYNT Films",
+    title: "High-velocity AI-native ad film production",
+    src: "/Generated Video August 14, 2026 - 9_56PM.mp4",
+  },
+  {
+    id: "social-reels",
+    label: "Social & Creator",
+    division: "QYNT Social",
+    title: "Platform-native reels engineered for organic reach",
+    src: "/Video-28440.mp4",
+  },
+];
 
 export function Showreel() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const activeReel = REELS[activeIndex];
+
+  const handleSelectReel = (index: number) => {
+    setActiveIndex(index);
+    setIsPlaying(true);
+  };
+
+  const togglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play();
+      setIsPlaying(true);
+    } else {
+      video.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const toggleMute = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setIsMuted(video.muted);
+  };
+
   return (
-    <section id="showreel" className="py-24 bg-black relative overflow-hidden flex flex-col items-center">
+    <section
+      id="showreel"
+      className="py-24 lg:py-28 bg-[#09090b] border-b border-white/[0.08]"
+    >
+      <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
+        {/* Header + Interactive Division Filter Bar */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <p className="text-xs font-code text-[#e61e32] uppercase tracking-wider mb-3">
+              Selected Showreel
+            </p>
+            <h2 className="font-display font-bold text-3xl md:text-5xl text-white tracking-tight leading-[1.08]">
+              Crafted for screens that refuse to wait.
+            </h2>
+          </div>
 
-      {/* Headings */}
-      <div className="text-center mb-16 relative z-10">
-        <span className="text-[#d8973c] font-space tracking-[0.2em] uppercase text-[10px] font-bold mb-2 block">
-          SHOWREEL
-        </span>
-        <h2 className="text-5xl md:text-8xl font-bebas tracking-wide leading-[0.9]">
-          <span className="text-white">SEE </span>
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff8a50] to-[#e60023]">OUR VISION</span>
-          <span className="text-white"> IN MOTION</span>
-        </h2>
-        <p className="text-gray-400 font-light text-sm max-w-lg mx-auto mt-6 px-4">
-          A curated reel of our most insightful work across all three divisions a testament to clarity and execution.
-        </p>
-      </div>
-
-      {/* Video Player Container */}
-      <div className="w-full max-w-5xl mx-auto px-4 relative mt-8">
-
-        {/* The Grid / Border Frame System */}
-        <div className="relative w-full aspect-video border border-white/10 group cursor-pointer overflow-visible">
-
-          {/* Extended subtle lines to mimic the grid spanning out */}
-          <div className="absolute top-0 -left-[100vw] w-[200vw] h-px bg-gradient-to-r from-transparent via-white/10 to-transparent pointer-events-none" />
-          <div className="absolute bottom-0 -left-[100vw] w-[200vw] h-px bg-gradient-to-r from-transparent via-white/10 to-transparent pointer-events-none" />
-
-          <div className="absolute -top-[100vh] left-0 w-px h-[200vh] bg-gradient-to-b from-transparent via-white/10 to-transparent pointer-events-none" />
-          <div className="absolute -top-[100vh] right-0 w-px h-[200vh] bg-gradient-to-b from-transparent via-white/10 to-transparent pointer-events-none" />
-
-          {/* 4 Corner Yellow Squares */}
-          <div className="absolute -top-[3px] -left-[3px] w-1.5 h-1.5 bg-[#d8973c] z-20 pointer-events-none" />
-          <div className="absolute -top-[3px] -right-[3px] w-1.5 h-1.5 bg-[#d8973c] z-20 pointer-events-none" />
-          <div className="absolute -bottom-[3px] -left-[3px] w-1.5 h-1.5 bg-[#d8973c] z-20 pointer-events-none" />
-          <div className="absolute -bottom-[3px] -right-[3px] w-1.5 h-1.5 bg-[#d8973c] z-20 pointer-events-none" />
-
-          {/* Actual Video Player */}
-          <div className="relative w-full h-full overflow-hidden">
-            <video
-              className="w-full h-full object-cover filter brightness-[0.95] group-hover:brightness-100 transition-all duration-700 ease-out"
-              autoPlay
-              muted
-              loop
-              playsInline
-              controls
-            >
-              <source src="/Video-31462.mp4" type="video/mp4" />
-            </video>
+          <div
+            role="tablist"
+            aria-label="Select showreel division"
+            className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#121216] border border-white/[0.08] self-start lg:self-auto overflow-x-auto max-w-full"
+          >
+            {REELS.map((reel, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <button
+                  key={reel.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => handleSelectReel(idx)}
+                  className={`px-3.5 py-2 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                    isActive
+                      ? "bg-white text-[#09090b]"
+                      : "text-zinc-400 hover:text-white"
+                  }`}
+                >
+                  {reel.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
+        {/* Cinema Frame */}
+        <div className="relative rounded-2xl overflow-hidden border border-white/[0.1] bg-[#121216]">
+          <div className="relative aspect-video w-full bg-black">
+            <video
+              key={activeReel.src}
+              ref={videoRef}
+              className="w-full h-full object-cover"
+              autoPlay
+              muted={isMuted}
+              loop
+              playsInline
+              onPlay={() => setIsPlaying(true)}
+              onPause={() => setIsPlaying(false)}
+            >
+              <source src={activeReel.src} type="video/mp4" />
+            </video>
+
+            {/* Bottom Control Scrim */}
+            <div className="absolute inset-x-0 bottom-0 p-5 md:p-7 bg-gradient-to-t from-[#09090b]/90 via-[#09090b]/45 to-transparent flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="text-xs font-code text-zinc-300 uppercase tracking-wider">
+                  {activeReel.division}
+                </p>
+                <p className="text-base md:text-lg font-semibold text-white mt-0.5">
+                  {activeReel.title}
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={togglePlay}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-xs font-medium text-white transition-colors whitespace-nowrap shrink-0"
+                  aria-label={isPlaying ? "Pause video" : "Play video"}
+                >
+                  {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                  <span>{isPlaying ? "Pause" : "Play"}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleMute}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-xs font-medium text-white transition-colors whitespace-nowrap shrink-0"
+                  aria-label={isMuted ? "Unmute video" : "Mute video"}
+                >
+                  {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                  <span>{isMuted ? "Unmute" : "Mute"}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

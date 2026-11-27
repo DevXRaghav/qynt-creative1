@@ -3,14 +3,14 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 
-const navLinks = [
-  { name: "Home", href: "/", hoverColor: "hover:text-white" },
-  { name: "QYNT Films", href: "/films", hoverColor: "hover:text-[#ff3b30]" },
-  { name: "QYNT Social", href: "/social", hoverColor: "hover:text-[#a855f7]" },
-  { name: "QYNT Dev", href: "/dev", hoverColor: "hover:text-[#06b6d4]" },
+const NAV_LINKS = [
+  { name: "Studio", href: "/" },
+  { name: "Films", href: "/films" },
+  { name: "Social", href: "/social" },
+  { name: "Engineering", href: "/dev" },
+  { name: "NCR Hubs", href: "/locations/noida" },
 ];
 
 export function Navbar() {
@@ -20,104 +20,121 @@ export function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
+      setScrolled(window.scrollY > 24);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const isLinkActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    if (href.startsWith("/locations")) return pathname.startsWith("/locations");
+    return pathname === href;
+  };
+
   return (
-    <nav className={`fixed top-0 w-full z-50 transition-all duration-500 ${scrolled ? "py-3 bg-black/80 backdrop-blur-2xl border-b border-white/10 shadow-2xl" : "py-5 bg-gradient-to-b from-black/90 via-black/40 to-transparent"}`}>
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-8 flex items-center justify-between relative z-10">
-        
-        {/* Brand Logo */}
-        <Link href="/" className="group flex items-center gap-3 flex-shrink-0">
-          <img 
-            src="/images/qynt_logo_dark.png" 
-            alt="QYNT Creatives - IMMERSE INSPIRE CREATE" 
-            className="h-10 md:h-12 w-auto object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-[0_0_20px_rgba(255,20,147,0.3)]"
-          />
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
+        scrolled
+          ? "bg-[#09090b]/92 backdrop-blur-md border-b border-white/[0.08]"
+          : "bg-gradient-to-b from-[#09090b]/90 via-[#09090b]/45 to-transparent border-b border-transparent"
+      }`}
+    >
+      <div className="max-w-[1360px] mx-auto px-6 lg:px-10 h-18 flex items-center justify-between gap-8">
+        {/* Zone 1: Single-line Brand Wordmark */}
+        <Link
+          href="/"
+          className="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 hover:opacity-90 transition-opacity"
+          aria-label="QYNT Creatives Home"
+        >
+          QYNT <span className="text-[#e61e32]">Creatives</span>
         </Link>
 
-        {/* Center Links - Frosted Glass Pill */}
-        <div className="hidden md:flex items-center gap-1 px-3 py-1.5 bg-white/[0.04] backdrop-blur-2xl border border-white/15 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
-          {navLinks.map((link) => {
-            const isActive = pathname === link.href;
+        {/* Zone 2: 5 clean single-line text navigation links */}
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-7">
+          {NAV_LINKS.map((link) => {
+            const active = isLinkActive(link.href);
             return (
-              <Link 
-                key={link.name} 
-                href={link.href} 
-                className="relative px-5 py-2 text-xs font-space font-bold tracking-[0.18em] uppercase group"
+              <Link
+                key={link.name}
+                href={link.href}
+                className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                  active ? "text-white" : "text-zinc-400 hover:text-white"
+                }`}
               >
-                <span className={`relative z-10 transition-colors duration-300 ${isActive ? "text-white font-extrabold" : `text-gray-400 ${link.hoverColor}`}`}>
-                  {link.name}
-                </span>
-                
-                {isActive && (
-                  <motion.div
-                    layoutId="navbar-indicator"
-                    className="absolute inset-0 bg-gradient-to-r from-white/15 via-white/20 to-white/10 rounded-full border border-white/20 shadow-[0_0_15px_rgba(255,255,255,0.2)]"
-                    initial={false}
-                    transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                  />
-                )}
+                {link.name}
+                <span
+                  className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#e61e32] transition-transform duration-200 origin-left ${
+                    active ? "scale-x-100" : "scale-x-0"
+                  }`}
+                />
               </Link>
             );
           })}
-        </div>
+        </nav>
 
-        {/* Right CTA */}
-        <div className="hidden md:flex items-center gap-4 flex-shrink-0">
-          <Link 
-            href="#contact" 
-            className="group relative px-6 py-2.5 bg-gradient-to-r from-white/10 to-white/5 hover:from-white hover:to-white hover:text-black text-white rounded-full border border-white/20 text-xs font-bold uppercase tracking-[0.18em] font-space transition-all duration-300 shadow-lg hover:shadow-[0_0_25px_rgba(255,255,255,0.4)] flex items-center gap-2"
+        {/* Zone 3: Single Primary Action */}
+        <div className="hidden md:flex items-center shrink-0">
+          <Link
+            href="/#contact"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-[#e61e32] hover:bg-[#ff2e43] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0"
           >
-            <span>SCHEDULE A CALL</span>
-            <ArrowUpRight className="w-4 h-4 text-white group-hover:text-black transition-colors" />
+            <span>Book a Call</span>
+            <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
 
-        {/* Mobile Menu Toggle */}
-        <button 
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2.5 text-gray-300 hover:text-white rounded-xl bg-white/5 border border-white/10"
-          aria-label="Toggle navigation menu"
+        {/* Mobile Menu Trigger */}
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-white/10 text-zinc-200 hover:text-white hover:bg-white/5 transition-colors"
+          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileMenuOpen}
         >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div 
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-black/95 backdrop-blur-3xl border-b border-white/10 px-6 py-6"
-          >
-            <div className="flex flex-col gap-4">
-              {navLinks.map((link) => (
+      {/* Mobile Navigation Drawer */}
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-[#09090b] border-b border-white/[0.08] px-6 py-5">
+          <nav aria-label="Mobile Primary" className="flex flex-col gap-1">
+            {NAV_LINKS.map((link) => {
+              const active = isLinkActive(link.href);
+              return (
                 <Link
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`text-base font-space font-bold uppercase tracking-wider py-2 transition-colors ${pathname === link.href ? "text-primary" : "text-gray-300 hover:text-white"}`}
+                  className={`py-3 text-base font-medium border-b border-white/[0.06] transition-colors ${
+                    active ? "text-white" : "text-zinc-400 hover:text-white"
+                  }`}
                 >
                   {link.name}
                 </Link>
-              ))}
-              <Link
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="mt-4 w-full py-3 bg-primary text-center text-white font-space font-bold uppercase text-xs tracking-widest rounded-xl shadow-[0_0_20px_rgba(255,20,147,0.4)]"
-              >
-                SCHEDULE A CALL
-              </Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+              );
+            })}
+            <Link
+              href="/press-kit"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`py-3 text-base font-medium border-b border-white/[0.06] transition-colors ${
+                pathname === "/press-kit" ? "text-white" : "text-zinc-400 hover:text-white"
+              }`}
+            >
+              Press & Partner Kit
+            </Link>
+            <Link
+              href="/#contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="mt-4 inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-lg bg-[#e61e32] hover:bg-[#ff2e43] text-white text-sm font-semibold transition-colors"
+            >
+              <span>Book a Call</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </nav>
+        </div>
+      )}
+    </header>
   );
 }

@@ -1,102 +1,55 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { Play } from "lucide-react";
 import Link from "next/link";
+import { ArrowUpRight, Play } from "lucide-react";
 
 export function FilmsHero() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const videoContainerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Intro animations
-      gsap.from(".hero-text", {
-        y: 50,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.1,
-        ease: "power3.out",
-        delay: 0.2,
-      });
-
-      gsap.from(".hero-btn", {
-        scale: 0.8,
-        opacity: 0,
-        duration: 0.8,
-        ease: "back.out(1.7)",
-        delay: 0.6,
-      });
-
-      // Video expansion on scroll
-      gsap.fromTo(videoContainerRef.current,
-        { scale: 0.9, y: 50 },
-        {
-          scale: 1,
-          y: 0,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: videoContainerRef.current,
-            start: "top bottom",
-            end: "center center",
-            scrub: true,
-          }
-        }
-      );
-    }, containerRef);
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section ref={containerRef} className="pt-40 pb-20 px-6 max-w-7xl mx-auto flex flex-col items-center justify-center min-h-[90vh]">
-      <div className="w-full flex flex-col items-start mb-8 gap-4">
-        <span className="hero-text text-primary font-space tracking-widest uppercase text-[10px] block">
-          THE CONTENT STUDIO
-        </span>
-        <h1 className="hero-text text-7xl md:text-9xl font-bebas tracking-wide text-white leading-[0.9] mb-4">
-          BUILT FOR <span className="text-primary">THE FUTURE</span>
-        </h1>
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end w-full gap-8">
-          <p className="hero-text text-white/80 font-light text-sm md:text-base max-w-xl">
-            Whether you have a drop-in request or the whole framework of a campaign, QYNT is our in-house studio for producing high-fidelity, high-volume videos across screens. Every frame is imagination.
+    <section className="pt-32 pb-20 lg:pt-36 lg:pb-24 bg-[#09090b] border-b border-white/[0.08]">
+      <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
+        <div className="max-w-4xl mb-12">
+          <p className="text-xs font-code text-[#e61e32] uppercase tracking-wider mb-4">
+            QYNT Films · Noida Studio HQ & Delhi NCR
           </p>
-          <Link 
-            href="#showreel" 
-            className="hero-btn group relative px-8 py-3 bg-primary text-white rounded-[2px] overflow-hidden flex items-center justify-center flex-shrink-0"
-          >
-            <div className="absolute inset-0 w-full h-full bg-white opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
-            <span className="relative z-10 font-space uppercase tracking-widest text-[10px] font-bold">VIEW SHOWREEL</span>
-          </Link>
-        </div>
-      </div>
-
-      <div 
-        id="showreel"
-        ref={videoContainerRef} 
-        className="w-full relative aspect-[21/9] bg-zinc-900 rounded-[2rem] md:rounded-[3rem] overflow-hidden border border-white/10 group shadow-2xl shadow-primary/5"
-      >
-        {/* Placeholder video - we'll use a cinematic image as poster for now */}
-        <video 
-          className="w-full h-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          controls
-        >
-          <source src="/Generated Video August 14, 2026 - 9_56PM.mp4" type="video/mp4" />
-        </video>
-        
-        {/* Custom Overlay / UI mimicking standard player */}
-        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-500 flex items-center justify-center opacity-0 group-hover:opacity-100">
-          <div className="w-20 h-20 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 hover:scale-110 hover:bg-primary transition-all duration-300 cursor-pointer">
-            <Play className="w-8 h-8 text-white ml-1 fill-current" />
+          <h1 className="font-display font-bold text-4xl md:text-6xl lg:text-[4.25rem] text-white tracking-[-0.03em] leading-[1.04]">
+            High-velocity film and AI commercial production built for modern screens.
+          </h1>
+          <div className="mt-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <p className="text-base md:text-lg text-zinc-400 leading-relaxed max-w-2xl">
+              Whether you need a single flagship brand commercial or 700+ localized performance cuts a month, QYNT Films combines cinema hardware with AI-assisted pipelines right in Delhi NCR.
+            </p>
+            <div className="flex items-center gap-3 shrink-0">
+              <Link
+                href="/#contact"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#e61e32] hover:bg-[#ff2e43] text-white text-sm font-semibold transition-colors whitespace-nowrap"
+              >
+                <span>Start a Production</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="#films-gallery"
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-lg border border-white/15 hover:border-white/35 text-zinc-200 hover:text-white text-sm font-medium transition-colors whitespace-nowrap"
+              >
+                <Play className="w-3.5 h-3.5 text-[#e61e32]" />
+                <span>Browse Work</span>
+              </Link>
+            </div>
           </div>
         </div>
-        
-        {/* Bottom Bar Gradient */}
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black/80 to-transparent pointer-events-none"></div>
+
+        <div className="relative w-full aspect-video lg:aspect-[21/9] rounded-2xl overflow-hidden border border-white/[0.1] bg-[#121216]">
+          <video
+            className="w-full h-full object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+            aria-label="QYNT Films commercial showreel"
+          >
+            <source src="/Generated Video August 14, 2026 - 9_56PM.mp4" type="video/mp4" />
+          </video>
+        </div>
       </div>
     </section>
   );

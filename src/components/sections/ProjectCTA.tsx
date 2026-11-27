@@ -1,22 +1,39 @@
-"use client";
-
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
-export function ProjectCTA() {
+interface ProjectCTAProps {
+  eyebrow?: string;
+  title?: string;
+  ctaLabel?: string;
+}
+
+export function ProjectCTA({
+  eyebrow = "Start a Conversation",
+  title = "Tell us what you want to launch in Delhi NCR.",
+  ctaLabel = "Schedule Discovery Call",
+}: ProjectCTAProps) {
   return (
-    <section className="py-24 px-6 max-w-7xl mx-auto border-t border-white/5 flex flex-col items-center text-center">
-      <h2 className="text-6xl md:text-8xl font-bebas tracking-wide text-white leading-[0.9] mb-8">
-        TELL US ABOUT <br />
-        <span className="text-primary">YOUR PROJECT</span>
-      </h2>
-      <Link 
-        href="#contact" 
-        className="group relative px-8 py-3 bg-primary text-white font-bold rounded-[2px] overflow-hidden flex items-center justify-center gap-3"
-      >
-        <div className="absolute inset-0 bg-white translate-y-[100%] group-hover:translate-y-0 transition-transform duration-300 ease-in-out z-0"></div>
-        <span className="relative z-10 group-hover:text-black transition-colors duration-300 font-space uppercase tracking-widest text-[10px]">Make a film</span>
-      </Link>
+    <section className="py-24 bg-[#09090b]">
+      <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#121216] p-10 md:p-16 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-code text-[#e61e32] uppercase tracking-wider mb-3">
+              {eyebrow}
+            </p>
+            <h2 className="font-display font-bold text-3xl md:text-5xl text-white tracking-tight leading-[1.08]">
+              {title}
+            </h2>
+          </div>
+
+          <Link
+            href="/#contact"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#e61e32] hover:bg-[#ff2e43] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 self-start lg:self-center"
+          >
+            <span>{ctaLabel}</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </div>
     </section>
   );
 }

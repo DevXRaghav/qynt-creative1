@@ -1,82 +1,153 @@
-"use client";
-
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { NCR_CITIES, SITE_CONFIG } from "@/lib/seo-data";
 
 export function Footer() {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="pt-32 pb-10 bg-black relative overflow-hidden border-t border-white/5 px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 relative z-10 mb-32">
-          <div>
-            <h2 className="text-6xl md:text-8xl font-bebas text-white leading-[0.9] tracking-wide">
-              YOUR NEXT BIG <br />
-              IDEA <span className="text-primary">STARTS HERE</span>
-            </h2>
-            <p className="text-gray-500 text-xs mt-4 font-space uppercase tracking-widest">
-              Whether it&apos;s for 15s or 15 mins. Let&apos;s create.
+    <footer className="bg-[#09090b] border-t border-white/[0.08] pt-20 pb-12 px-6 lg:px-10">
+      <div className="max-w-[1360px] mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-white/[0.08]">
+          {/* Brand & Verified NAP */}
+          <div className="lg:col-span-4 space-y-5">
+            <Link
+              href="/"
+              className="inline-block font-display text-2xl font-bold tracking-tight text-white"
+            >
+              QYNT <span className="text-[#e61e32]">Creatives</span>
+            </Link>
+            <p className="text-sm text-zinc-400 leading-relaxed max-w-sm">
+              AI-native creative agency, commercial film studio, social growth team, and web engineering partner headquartered in Noida and serving Delhi NCR.
             </p>
+            <div className="space-y-1.5 text-sm text-zinc-400 pt-1">
+              <p className="text-zinc-200 font-medium">{SITE_CONFIG.address.street}</p>
+              <p>
+                {SITE_CONFIG.address.city}, {SITE_CONFIG.address.state} {SITE_CONFIG.address.postalCode}
+              </p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-2">
+                <a
+                  href={SITE_CONFIG.phoneHref}
+                  className="text-zinc-200 hover:text-[#e61e32] transition-colors font-medium tabular-nums"
+                >
+                  {SITE_CONFIG.phone}
+                </a>
+                <span className="text-zinc-700" aria-hidden="true">·</span>
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="text-zinc-200 hover:text-[#e61e32] transition-colors"
+                >
+                  {SITE_CONFIG.email}
+                </a>
+              </div>
+            </div>
           </div>
-          <div className="flex flex-col md:flex-row gap-16 md:justify-end text-xs font-space uppercase tracking-widest text-gray-500">
-            <div>
-              <p className="text-white mb-4">Pages</p>
-              <ul className="space-y-2">
-                <li><Link href="/" className="hover:text-primary transition-colors">Home</Link></li>
-                <li><Link href="/films" className="hover:text-primary transition-colors">Films</Link></li>
-                <li><Link href="/social" className="hover:text-primary transition-colors">Social</Link></li>
-                <li><Link href="/dev" className="hover:text-primary transition-colors">Dev</Link></li>
-              </ul>
-            </div>
-            <div>
-              <p className="text-white mb-4 font-bold">Socials</p>
-              <ul className="space-y-2">
-                <li>
-                  <a 
-                    href="https://www.instagram.com/qyntcreatives/" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="hover:text-pink-500 transition-colors flex items-center gap-1.5 text-white font-medium"
+
+          {/* Studio Divisions */}
+          <div className="lg:col-span-2 space-y-4">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+              Divisions
+            </h3>
+            <ul className="space-y-2.5 text-sm text-zinc-400">
+              <li>
+                <Link href="/" className="hover:text-white transition-colors">
+                  Studio Overview
+                </Link>
+              </li>
+              <li>
+                <Link href="/films" className="hover:text-white transition-colors">
+                  QYNT Films
+                </Link>
+              </li>
+              <li>
+                <Link href="/social" className="hover:text-white transition-colors">
+                  QYNT Social
+                </Link>
+              </li>
+              <li>
+                <Link href="/dev" className="hover:text-white transition-colors">
+                  QYNT Engineering
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Delhi NCR Regional Hubs — Internal SEO Link Equity */}
+          <div className="lg:col-span-3 space-y-4">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+              Delhi NCR Coverage
+            </h3>
+            <ul className="space-y-2.5 text-sm text-zinc-400">
+              {NCR_CITIES.map((city) => (
+                <li key={city.slug}>
+                  <Link
+                    href={`/locations/${city.slug}`}
+                    className="hover:text-white transition-colors"
                   >
-                    <span>Instagram</span>
-                    <span className="text-pink-500">↗</span>
-                  </a>
+                    Creative Agency in {city.name}
+                  </Link>
                 </li>
-              </ul>
-            </div>
-            <div>
-              <p className="text-white mb-4 font-bold">Contact & Location</p>
-              <ul className="space-y-3">
-                <li>
-                  <a href="tel:+919560765957" className="hover:text-primary transition-colors text-white font-medium">
-                    +91 95607 65957
-                  </a>
-                </li>
-                <li>
-                  <a href="mailto:hello@qyntcreatives.com" className="hover:text-primary transition-colors">
-                    hello@qyntcreatives.com
-                  </a>
-                </li>
-                <li className="normal-case text-gray-400 leading-normal max-w-xs">
-                  C 902, Prateek Wisteria, Sector 77, Sector-45, Noida, UP 201301
-                </li>
-                <li>
-                  <a 
-                    href="https://www.google.com/maps/place/Qynt+Creatives+%7C+Digital+Marketing+Agency,+Events+%26+More/@28.5480783,77.3508585,17z/data=!3m1!4b1!4m6!3m5!1s0x2278a3e975972491:0xcb4bb81ff581458a!8m2!3d28.5480783!4d77.3508585!16s%2Fg%2F11w2_7z5x9"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary hover:underline inline-flex items-center gap-1"
-                  >
-                    Open in Google Maps ↗
-                  </a>
-                </li>
-              </ul>
-            </div>
+              ))}
+            </ul>
+          </div>
+
+          {/* Press, Backlinks & Profiles */}
+          <div className="lg:col-span-3 space-y-4">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+              Resources & Profiles
+            </h3>
+            <ul className="space-y-2.5 text-sm text-zinc-400">
+              <li>
+                <Link href="/press-kit" className="hover:text-white transition-colors">
+                  Press Kit & Partner Badges
+                </Link>
+              </li>
+              <li>
+                <Link href="/#contact" className="hover:text-white transition-colors">
+                  Schedule a Discovery Call
+                </Link>
+              </li>
+              <li>
+                <a
+                  href={SITE_CONFIG.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                >
+                  <span>Instagram ({SITE_CONFIG.instagramHandle})</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE_CONFIG.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                >
+                  <span>Google Business Profile (5.0★)</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500" />
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
-      </div>
-      <div className="absolute bottom-[-10%] left-1/2 -translate-x-1/2 w-full text-center pointer-events-none z-0">
-        <h1 className="text-[25vw] font-bebas font-bold text-white/[0.03] leading-none whitespace-nowrap">
-          QYNT
-        </h1>
+
+        {/* Bottom Legal Row */}
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500">
+          <p>© {year} QYNT Creatives. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>Noida HQ</span>
+            <span aria-hidden="true">·</span>
+            <span>Delhi</span>
+            <span aria-hidden="true">·</span>
+            <span>Gurugram</span>
+            <span aria-hidden="true">·</span>
+            <span>Greater Noida</span>
+            <span aria-hidden="true">·</span>
+            <span>Open 24 Hours</span>
+          </div>
+        </div>
       </div>
     </footer>
   );

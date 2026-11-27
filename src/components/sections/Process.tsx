@@ -1,99 +1,82 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-const steps = [
-  { id: "01", title: "Discover", desc: "Understanding your brand, audience, and objectives to define the project scope." },
-  { id: "02", title: "Strategy", desc: "Crafting a comprehensive roadmap and architecture for your digital experience." },
-  { id: "03", title: "Design", desc: "Creating visually stunning, user-centric interfaces and interactions." },
-  { id: "04", title: "Development", desc: "Building scalable, high-performance solutions using cutting-edge technologies." },
-  { id: "05", title: "Launch", desc: "Rigorous testing and seamless deployment to bring your vision to life." },
+const STEPS = [
+  {
+    id: "01",
+    title: "Discovery & Audit",
+    desc: "We audit your brand positioning, Delhi NCR search footprint, audience behavior, and conversion bottlenecks before writing a brief.",
+    output: "Campaign & SEO Blueprint",
+  },
+  {
+    id: "02",
+    title: "Creative Strategy",
+    desc: "We define the story angles, film concepts, creator roster, and technical keyword map designed to outrank regional competitors.",
+    output: "Scripts, Shot Lists & Sitemap",
+  },
+  {
+    id: "03",
+    title: "Studio Production",
+    desc: "Our in-house directors, cinematographers, and AI artists produce high-craft films, reels, and brand photography at rapid velocity.",
+    output: "4K Masters & Social Cuts",
+  },
+  {
+    id: "04",
+    title: "Web & SEO Engineering",
+    desc: "We build fast Next.js digital experiences with Schema.org structured data, city-level landing architecture, and sub-second page speed.",
+    output: "Production Web Platform",
+  },
+  {
+    id: "05",
+    title: "Distribution & Scale",
+    desc: "We launch across Instagram, YouTube, Google Search, and paid media—iterating weekly on real watch-time, rankings, and qualified lead data.",
+    output: "Weekly Growth Reporting",
+  },
 ];
 
 export function Process() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const lineRef = useRef<HTMLDivElement>(null);
-  const stepsRef = useRef<(HTMLDivElement | null)[]>([]);
-
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    
-    const ctx = gsap.context(() => {
-      // Animate the vertical line drawing down
-      gsap.fromTo(lineRef.current, 
-        { scaleY: 0 }, 
-        { 
-          scaleY: 1, 
-          ease: "none",
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: "top center",
-            end: "bottom center",
-            scrub: true,
-          }
-        }
-      );
-
-      // Animate each step as it comes into view
-      stepsRef.current.forEach((step, i) => {
-        gsap.fromTo(step,
-          { opacity: 0, x: i % 2 === 0 ? -50 : 50 },
-          {
-            opacity: 1,
-            x: 0,
-            duration: 0.8,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: step,
-              start: "top 80%",
-              toggleActions: "play none none reverse",
-            }
-          }
-        );
-      });
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section id="process" className="py-32 px-6 max-w-7xl mx-auto relative" ref={containerRef}>
-      <div className="flex flex-col items-center mb-24 text-center">
-        <span className="text-primary font-mono tracking-widest uppercase text-sm mb-4">How we work</span>
-        <h2 className="text-5xl md:text-7xl font-bebas tracking-wide text-white">THE PROCESS</h2>
-      </div>
+    <section
+      id="process"
+      className="py-24 lg:py-28 bg-[#09090b] border-b border-white/[0.08]"
+    >
+      <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+          <div className="max-w-2xl">
+            <p className="text-xs font-code text-[#e61e32] uppercase tracking-wider mb-3">
+              How We Work
+            </p>
+            <h2 className="font-display font-bold text-3xl md:text-5xl text-white tracking-tight leading-[1.08]">
+              A disciplined five-stage sprint from brief to market dominance.
+            </h2>
+          </div>
+          <p className="text-sm text-zinc-400 max-w-sm leading-relaxed">
+            Clear milestones, direct access to founders and producers, and measurable outputs at every stage.
+          </p>
+        </div>
 
-      <div className="relative max-w-4xl mx-auto">
-        {/* Central Line */}
-        <div className="absolute left-[20px] md:left-1/2 top-0 bottom-0 w-[2px] bg-white/10 -translate-x-1/2 origin-top" ref={lineRef}></div>
-        
-        {/* Active Line Overlay */}
-        <div className="absolute left-[20px] md:left-1/2 top-0 bottom-0 w-[2px] bg-primary/20 -translate-x-1/2 hidden"></div>
-
-        <div className="space-y-24">
-          {steps.map((step, idx) => (
-            <div 
-              key={idx} 
-              className={`relative flex items-center md:justify-between flex-col md:flex-row ${idx % 2 !== 0 ? 'md:flex-row-reverse' : ''}`}
-              ref={(el) => {
-                if (el) stepsRef.current[idx] = el;
-              }}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 border border-white/[0.08] rounded-2xl overflow-hidden bg-[#121216] divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08]">
+          {STEPS.map((step) => (
+            <div
+              key={step.id}
+              className="p-6 lg:p-7 flex flex-col justify-between hover:bg-white/[0.02] transition-colors"
             >
-              {/* Step Node */}
-              <div className="absolute left-[20px] md:left-1/2 top-0 md:top-1/2 w-4 h-4 bg-black border-2 border-primary rounded-full -translate-x-1/2 md:-translate-y-1/2 z-10 shadow-[0_0_15px_rgba(255,107,45,0.8)]"></div>
-              
-              <div className={`w-full md:w-[45%] pl-12 md:pl-0 ${idx % 2 === 0 ? 'md:text-right md:pr-12' : 'md:text-left md:pl-12'}`}>
-                <div className="glass-card p-8 group hover:-translate-y-2 transition-transform duration-300">
-                  <span className="text-5xl font-bebas text-white/10 group-hover:text-primary/20 transition-colors absolute top-4 right-4 pointer-events-none">{step.id}</span>
-                  <h3 className="text-3xl font-bebas text-white mb-4 relative z-10">{step.title}</h3>
-                  <p className="text-gray-400 font-light text-sm relative z-10 leading-relaxed">
-                    {step.desc}
-                  </p>
-                </div>
+              <div>
+                <span className="font-code text-xs text-[#e61e32] font-semibold tabular-nums">
+                  {step.id}
+                </span>
+                <h3 className="font-display text-xl font-bold text-white tracking-tight mt-3">
+                  {step.title}
+                </h3>
+                <p className="text-sm text-zinc-400 leading-relaxed mt-3">
+                  {step.desc}
+                </p>
               </div>
-              <div className="hidden md:block md:w-[45%]"></div>
+              <div className="mt-6 pt-4 border-t border-white/[0.06]">
+                <p className="text-[11px] font-code uppercase tracking-wider text-zinc-500">
+                  Deliverable
+                </p>
+                <p className="text-xs font-medium text-zinc-200 mt-1">{step.output}</p>
+              </div>
             </div>
           ))}
         </div>

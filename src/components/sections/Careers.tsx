@@ -1,89 +1,111 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Plus, ArrowRight } from "lucide-react";
+import { Plus, Minus, ArrowUpRight } from "lucide-react";
 
-const positions = [
+const POSITIONS = [
   {
     id: 1,
-    title: "Senior Creative Developer",
-    location: "Remote / Global",
+    title: "Senior Creative Developer (Next.js & Motion)",
+    location: "Noida Sector 77 · Hybrid",
     type: "Full-time",
-    desc: "We are looking for a creative developer who breathes WebGL, GSAP, and Next.js. You will lead the technical execution of our most ambitious interactive experiences."
+    desc: "Lead technical architecture and interactive motion systems for flagship client web platforms, optimizing Core Web Vitals and structured search performance.",
   },
   {
     id: 2,
-    title: "Lead UI/UX Designer",
+    title: "Lead UI/UX Product Designer",
     location: "Noida, UP",
     type: "Full-time",
-    desc: "Shape the visual language of modern brands. You must have a strong portfolio demonstrating cinematic web design, typography mastery, and premium aesthetics."
+    desc: "Shape modern digital identities, design systems, and high-converting web experiences for consumer and enterprise clients across Delhi NCR.",
   },
   {
     id: 3,
-    title: "Motion Designer",
-    location: "London, UK",
-    type: "Contract",
-    desc: "Bring static designs to life. We need someone who can craft micro-interactions and full-scale promotional videos that wow the user."
-  }
+    title: "Commercial Motion & Film Editor",
+    location: "Noida HQ · On-site",
+    type: "Full-time / Contract",
+    desc: "Edit high-velocity commercial reels, AI-assisted brand films, and color-graded campaign masters using Premiere Pro, After Effects, and DaVinci Resolve.",
+  },
 ];
 
 export function Careers() {
-  const [openId, setOpenId] = useState<number | null>(null);
+  const [openId, setOpenId] = useState<number | null>(1);
+
+  const handleApply = (roleTitle: string) => {
+    window.dispatchEvent(
+      new CustomEvent("qynt:prefill-contact", {
+        detail: {
+          service: "Careers / Talent",
+          message: `Hi QYNT team, I would like to apply for the ${roleTitle} position. Here is a link to my portfolio / LinkedIn:`,
+        },
+      })
+    );
+    const contactEl = document.getElementById("contact");
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   return (
-    <section id="careers" className="py-32 px-6 max-w-4xl mx-auto">
-      <div className="flex flex-col items-center mb-24 text-center">
-        <span className="text-primary font-space tracking-widest uppercase text-sm mb-4">Join the team</span>
-        <h2 className="text-5xl md:text-7xl font-bebas tracking-wide text-white">OPEN POSITIONS</h2>
-      </div>
+    <section
+      id="careers"
+      className="py-24 lg:py-28 bg-[#09090b] border-b border-white/[0.08]"
+    >
+      <div className="max-w-[1360px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="lg:col-span-4">
+          <p className="text-xs font-code text-[#e61e32] uppercase tracking-wider mb-3">
+            Careers at QYNT
+          </p>
+          <h2 className="font-display font-bold text-3xl md:text-4xl text-white tracking-tight leading-[1.1]">
+            Join our studio team in Noida.
+          </h2>
+          <p className="text-sm text-zinc-400 mt-4 leading-relaxed">
+            We hire filmmakers, editors, strategists, designers, and engineers who care deeply about craft and measurable impact.
+          </p>
+        </div>
 
-      <div className="space-y-4">
-        {positions.map((pos) => (
-          <div key={pos.id} className="glass-card overflow-hidden group">
-            <button
-              onClick={() => setOpenId(openId === pos.id ? null : pos.id)}
-              className="w-full text-left px-8 py-8 flex items-center justify-between hover-trigger"
-            >
-              <div>
-                <h3 className="text-3xl font-bebas text-white mb-2 group-hover:text-primary transition-colors">{pos.title}</h3>
-                <div className="flex items-center gap-4 text-xs font-space uppercase tracking-widest text-gray-400">
-                  <span>{pos.location}</span>
-                  <span className="w-1 h-1 rounded-full bg-primary"></span>
-                  <span>{pos.type}</span>
-                </div>
-              </div>
-              <motion.div
-                animate={{ rotate: openId === pos.id ? 45 : 0 }}
-                transition={{ type: "spring", stiffness: 200, damping: 20 }}
-                className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center flex-shrink-0 group-hover:border-primary group-hover:bg-primary/10 transition-colors"
-              >
-                <Plus className="w-6 h-6 text-white group-hover:text-primary transition-colors" />
-              </motion.div>
-            </button>
-            
-            <AnimatePresence>
-              {openId === pos.id && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.4, ease: [0.04, 0.62, 0.23, 0.98] }}
+        <div className="lg:col-span-8 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+          {POSITIONS.map((pos) => {
+            const isOpen = openId === pos.id;
+            return (
+              <div key={pos.id} className="py-6">
+                <button
+                  type="button"
+                  onClick={() => setOpenId(isOpen ? null : pos.id)}
+                  aria-expanded={isOpen}
+                  className="w-full text-left flex items-center justify-between gap-6 group"
                 >
-                  <div className="px-8 pb-8 pt-0 border-t border-white/5 mt-4 pt-6">
-                    <p className="text-gray-400 font-light text-lg mb-8 max-w-2xl leading-relaxed">
+                  <div>
+                    <h3 className="font-display text-xl md:text-2xl font-bold text-white group-hover:text-[#e61e32] transition-colors">
+                      {pos.title}
+                    </h3>
+                    <p className="text-xs text-zinc-500 mt-1.5">
+                      {pos.location} · {pos.type}
+                    </p>
+                  </div>
+                  <span className="w-10 h-10 rounded-lg border border-white/10 flex items-center justify-center shrink-0 text-zinc-300 group-hover:border-white/25 transition-colors">
+                    {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                  </span>
+                </button>
+
+                {isOpen && (
+                  <div className="mt-4 pt-4 border-t border-white/[0.06]">
+                    <p className="text-sm md:text-base text-zinc-400 leading-relaxed max-w-2xl">
                       {pos.desc}
                     </p>
-                    <button className="flex items-center gap-4 text-white font-medium hover:text-primary transition-colors group hover-trigger">
-                      <span className="text-sm font-space uppercase tracking-wider">Apply Now</span>
-                      <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
+                    <button
+                      type="button"
+                      onClick={() => handleApply(pos.title)}
+                      className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white text-[#09090b] hover:bg-zinc-200 text-xs font-semibold transition-colors"
+                    >
+                      <span>Apply for Role</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        ))}
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

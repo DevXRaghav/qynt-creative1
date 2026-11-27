@@ -1,114 +1,64 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Terminal, Code2, Cpu } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+
+const ARCHITECTURE_METRICS = [
+  { label: "Core Web Vitals Target", value: "99 / 100", note: "Next.js App Router & SSR" },
+  { label: "Structured Search Graph", value: "JSON-LD", note: "LocalBusiness, Service & FAQ" },
+  { label: "Regional SEO Coverage", value: "4 Cities", note: "Noida, Delhi, Gurugram & Greater Noida" },
+  { label: "Deployment Cadence", value: "2-Week", note: "Transparent agile delivery sprints" },
+];
 
 export function DevHero() {
   return (
-    <section className="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-[#020202]">
-      {/* Tech Grid Background */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#00ffff0a_1px,transparent_1px),linear-gradient(to_bottom,#00ffff0a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
-
-      {/* Glow Effects */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1000px] h-[500px] bg-[#00ffff]/10 blur-[120px] rounded-full pointer-events-none" />
-
-      <div className="max-w-[1400px] mx-auto px-8 w-full relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          
-          {/* Left: Typography */}
-          <div className="flex flex-col relative">
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-[#00ffff]/20 bg-[#00ffff]/5 w-fit mb-8"
-            >
-              <Cpu className="w-4 h-4 text-[#00ffff]" />
-              <span className="text-xs font-mono tracking-widest text-[#00ffff] uppercase">QYNT Engineering Lab</span>
-            </motion.div>
-
-            <motion.h1 
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1 }}
-              className="text-6xl md:text-8xl lg:text-[140px] font-bebas tracking-wide leading-[0.85] text-white"
-            >
-              ENGINEERING<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ffff] via-[#00a2ff] to-[#00ffff]">
-                THE FUTURE.
-              </span>
-            </motion.h1>
-
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="mt-8 text-xl font-light text-gray-400 max-w-lg font-space leading-relaxed"
-            >
-              We build high-performance web applications, scalable architectures, and immersive digital platforms that redefine what&apos;s possible on the modern web.
-            </motion.p>
-            
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="mt-12 flex items-center gap-6"
-            >
-              <button className="px-8 py-4 bg-[#00ffff] text-black font-space font-bold tracking-widest text-sm uppercase hover:bg-white transition-colors duration-300">
-                Start a Project
-              </button>
-              <button className="px-8 py-4 border border-white/20 text-white font-space tracking-widest text-sm uppercase hover:border-[#00ffff] hover:text-[#00ffff] transition-colors duration-300 flex items-center gap-2">
-                <Terminal className="w-4 h-4" /> View Stack
-              </button>
-            </motion.div>
+    <section className="pt-32 pb-20 lg:pt-36 lg:pb-24 bg-[#09090b] border-b border-white/[0.08]">
+      <div className="max-w-[1360px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+        <div className="lg:col-span-7 flex flex-col justify-between">
+          <div>
+            <p className="text-xs font-code text-[#e61e32] uppercase tracking-wider mb-4">
+              QYNT Engineering · Web Platforms & Technical SEO
+            </p>
+            <h1 className="font-display font-bold text-4xl md:text-6xl text-white tracking-[-0.03em] leading-[1.04]">
+              Fast web platforms engineered to convert and rank across Delhi NCR.
+            </h1>
+            <p className="mt-6 text-base md:text-lg text-zinc-400 leading-relaxed max-w-2xl">
+              We build production Next.js applications, headless commerce storefronts, and Schema-rich search ecosystems that eliminate technical debt and turn organic traffic into qualified pipeline.
+            </p>
           </div>
 
-          {/* Right: Code/Tech Visualizer */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.2 }}
-            className="relative lg:ml-auto w-full max-w-xl aspect-square"
-          >
-            <div className="absolute inset-0 bg-gradient-to-tr from-[#00ffff]/20 to-transparent blur-3xl rounded-full" />
-            <div className="relative z-10 w-full h-full bg-[#0a0a0a] border border-white/10 rounded-2xl overflow-hidden shadow-2xl flex flex-col">
-              {/* Terminal Header */}
-              <div className="h-10 bg-[#111] border-b border-white/5 flex items-center px-4 gap-2">
-                <div className="w-3 h-3 rounded-full bg-[#ff5f56]" />
-                <div className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
-                <div className="w-3 h-3 rounded-full bg-[#27c93f]" />
-                <div className="ml-4 flex items-center gap-2 text-xs font-mono text-gray-500">
-                  <Code2 className="w-3 h-3" /> qynt-dev/architecture.tsx
-                </div>
-              </div>
-              {/* Terminal Body */}
-              <div className="flex-1 p-6 font-mono text-sm leading-relaxed overflow-hidden relative">
-                <div className="text-gray-500 mb-4">// System Initialization</div>
-                <div className="text-[#00ffff]">import</div> <div className="text-white inline">{`{ Architecture }`}</div> <div className="text-[#00ffff] inline">from</div> <div className="text-green-400 inline">&quot;@qynt/core&quot;</div><br />
-                <div className="text-[#00ffff]">import</div> <div className="text-white inline">{`{ Performance }`}</div> <div className="text-[#00ffff] inline">from</div> <div className="text-green-400 inline">&quot;@qynt/engine&quot;</div><br /><br />
-                <div className="text-purple-400 inline">export default function</div> <div className="text-blue-400 inline">BuildFuture</div><div className="text-white inline">() {`{`}</div><br />
-                <div className="pl-4">
-                  <div className="text-purple-400 inline">return</div> <div className="text-white inline">(</div><br />
-                  <div className="pl-4">
-                    <div className="text-gray-400">&lt;Architecture&gt;</div>
-                    <div className="pl-4 text-gray-400">&lt;Performance target=&quot;maximum&quot; /&gt;</div>
-                    <div className="pl-4 text-gray-400">&lt;Scalability mode=&quot;infinite&quot; /&gt;</div>
-                    <div className="text-gray-400">&lt;/Architecture&gt;</div>
-                  </div>
-                  <div className="text-white">)</div>
-                </div>
-                <div className="text-white">{`}`}</div>
+          <div className="mt-10 flex flex-wrap items-center gap-4">
+            <Link
+              href="/#contact"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#e61e32] hover:bg-[#ff2e43] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>Start a Project</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="#dev-capabilities"
+              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-white/15 hover:border-white/35 text-zinc-200 hover:text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>View Capabilities</span>
+            </Link>
+          </div>
+        </div>
 
-                {/* Animated Scanner line */}
-                <motion.div 
-                  animate={{ top: ["0%", "100%", "0%"] }}
-                  transition={{ duration: 4, ease: "linear", repeat: Infinity }}
-                  className="absolute left-0 w-full h-[2px] bg-[#00ffff]/50 shadow-[0_0_15px_rgba(0,255,255,0.8)]"
-                />
+        <div className="lg:col-span-5 grid grid-cols-2 gap-4">
+          {ARCHITECTURE_METRICS.map((item) => (
+            <div
+              key={item.label}
+              className="rounded-2xl border border-white/[0.08] bg-[#121216] p-6 flex flex-col justify-between"
+            >
+              <p className="text-xs text-zinc-500">{item.label}</p>
+              <div className="mt-6">
+                <p className="font-display text-3xl font-bold text-white tracking-tight tabular-nums">
+                  {item.value}
+                </p>
+                <p className="text-xs text-zinc-400 mt-1">{item.note}</p>
               </div>
             </div>
-          </motion.div>
-          
+          ))}
         </div>
       </div>
     </section>

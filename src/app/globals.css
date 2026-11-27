@@ -1,40 +1,58 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #050505;
-  --color-foreground: #ffffff;
-  --color-primary: #e60023;
-  --color-secondary: #ff1f4b;
-  --color-grey: #999999;
-  
-  --font-bebas: var(--font-bebas);
-  --font-inter: var(--font-inter);
-  --font-space: var(--font-space);
-  
-  --color-glass: rgba(255, 255, 255, 0.05);
+  --color-background: #09090b;
+  --color-surface: #121216;
+  --color-surface-elevated: #18181d;
+  --color-foreground: #fafafa;
+  --color-muted: #a1a1aa;
+  --color-primary: #e61e32;
+  --color-primary-hover: #ff2e43;
+
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
 }
 
 @layer base {
   :root {
-    --background: #050505;
-    --foreground: #ffffff;
+    --background: #09090b;
+    --foreground: #fafafa;
   }
-  
+
   * {
-    border-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.08);
     box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    scroll-behavior: smooth;
   }
 
   body {
     background-color: var(--background);
     color: var(--foreground);
-    font-family: var(--font-inter);
+    font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
-    cursor: none; /* Hide standard cursor, using custom one */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: 0.005em;
   }
 
-  /* Lenis smooth scrolling reset */
-  html.lenis, html.lenis body {
+  h1, h2, h3, h4 {
+    font-family: var(--font-bricolage), system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e61e32;
+    outline-offset: 2px;
+  }
+
+  html.lenis,
+  html.lenis body {
     height: auto;
   }
   .lenis.lenis-smooth {
@@ -47,44 +65,36 @@
     overflow: hidden;
   }
   .lenis.lenis-smooth iframe {
-    pointer-events: none;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
 @layer utilities {
-  .glass {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+  .font-display {
+    font-family: var(--font-bricolage), system-ui, sans-serif;
   }
-  
-  .glass-card {
-    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+  .font-body {
+    font-family: var(--font-jakarta), system-ui, sans-serif;
+  }
+  .font-code {
+    font-family: var(--font-jetbrains), monospace;
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+  .hairline-card {
+    background-color: #121216;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 1.5rem;
-  }
-
-  .text-glow {
-    text-shadow: 0 0 20px rgba(255, 107, 45, 0.5);
-  }
-  
-  .text-outline {
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
-    color: transparent;
-  }
-  
-  .bg-noise {
-    position: relative;
-  }
-  .bg-noise::before {
-    content: "";
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    pointer-events: none;
-    z-index: 50;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
   }
 }
