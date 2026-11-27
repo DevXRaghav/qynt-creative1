@@ -27,10 +27,15 @@ const CITIES: ContactFormValues["city"][] = [
 ];
 
 const SERVICES = [
-  "QYNT Films (Ad Films & AI Videos)",
-  "QYNT Social (Social & Influencers)",
-  "QYNT Engineering (Website & Local SEO)",
-  "Full-Stack Brand & NCR Growth",
+  "Full-Service Creative, Marketing & Tech Retainer",
+  "Social Media & Digital Marketing",
+  "Performance Marketing (Meta & Google Ads)",
+  "Website & Web Application Development",
+  "Ad Films & Video Production",
+  "Public Relations (PR)",
+  "Branding & Creative Strategy",
+  "Podcast Production",
+  "Events & Experiential Marketing",
   "Careers / Talent",
 ];
 
@@ -47,7 +52,7 @@ export function Contact() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       city: "Noida",
-      service: "Full-Stack Brand & NCR Growth",
+      service: "Full-Service Creative, Marketing & Tech Retainer",
     },
   });
 

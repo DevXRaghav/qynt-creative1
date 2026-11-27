@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { NCR_CITIES, SITE_CONFIG } from "@/lib/seo-data";
+import { SERVICE_CATEGORIES } from "@/lib/services-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.url.replace(/\/$/, "");
@@ -11,6 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "weekly",
       priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/services`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.95,
     },
     {
       url: `${baseUrl}/films`,
@@ -38,12 +45,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const cityRoutes: MetadataRoute.Sitemap = NCR_CITIES.map((city) => ({
-    url: `${baseUrl}/locations/${city.slug}`,
+  const serviceRoutes: MetadataRoute.Sitemap = SERVICE_CATEGORIES.map((service) => ({
+    url: `${baseUrl}/services/${service.slug}`,
     lastModified: now,
     changeFrequency: "weekly",
     priority: 0.95,
   }));
 
-  return [...staticRoutes, ...cityRoutes];
+  const cityRoutes: MetadataRoute.Sitemap = NCR_CITIES.map((city) => ({
+    url: `${baseUrl}/locations/${city.slug}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.9,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...cityRoutes];
 }

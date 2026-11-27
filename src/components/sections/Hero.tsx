@@ -4,9 +4,9 @@ import Link from "next/link";
 import { ArrowUpRight, Play } from "lucide-react";
 
 const PROOF_METRICS = [
-  { value: "700+", label: "Monthly Video Capacity", detail: "In-house cinema & AI studio" },
-  { value: "150+", label: "In-House Specialists", detail: "Directors, strategists & engineers" },
-  { value: "48 hrs", label: "Rapid Reel Turnaround", detail: "Script to final color grade" },
+  { value: "8", label: "Integrated Agency Practices", detail: "Marketing, film, PR, events & web tech" },
+  { value: "700+", label: "Monthly Video Capacity", detail: "In-house cinema & AI production studio" },
+  { value: "48 hrs", label: "Rapid Turnaround", detail: "Script to color-graded campaign cuts" },
   { value: "5.0 / 5", label: "Google Verified Rating", detail: "Sector 77, Noida HQ · Open 24h" },
 ];
 
@@ -20,7 +20,9 @@ export function Hero() {
           <div className="lg:col-span-6 flex flex-col justify-between py-2">
             <div>
               <p className="text-xs font-medium text-zinc-400 mb-5 flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span className="text-[#e61e32] font-semibold">Noida HQ</span>
+                <span className="text-[#e61e32] font-semibold">Digital Marketing Agency in Delhi NCR & India</span>
+                <span aria-hidden="true">·</span>
+                <span>Noida</span>
                 <span aria-hidden="true">·</span>
                 <span>Delhi</span>
                 <span aria-hidden="true">·</span>
@@ -30,11 +32,11 @@ export function Hero() {
               </p>
 
               <h1 className="font-display font-bold text-white tracking-[-0.03em] leading-[1.04] text-[clamp(2.5rem,4.6vw,4.25rem)] max-w-2xl">
-                Creative production and digital growth built for Delhi NCR&apos;s boldest brands.
+                Full-service creative, digital marketing & technology agency built for growth.
               </h1>
 
               <p className="mt-6 text-base md:text-lg text-zinc-400 leading-relaxed max-w-xl">
-                QYNT Creatives unites an in-house ad film studio, creator-led social media teams, and full-stack Next.js engineers to ship campaigns that capture attention and rank at the top of search.
+                QYNT Creatives unites social media, performance marketing, web & app development, ad films, PR, branding, podcasts, and live events under one roof—helping ambitious brands across Delhi NCR and India dominate attention and revenue.
               </p>
             </div>
 
@@ -43,16 +45,23 @@ export function Hero() {
                 href="/#contact"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#e61e32] hover:bg-[#ff2e43] text-white text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0"
               >
-                <span>Schedule Discovery Call</span>
+                <span>Start a Project</span>
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
 
               <Link
-                href="/#showreel"
+                href="/services"
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-white/15 hover:border-white/30 text-zinc-200 hover:text-white text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0"
               >
-                <Play className="w-4 h-4 text-[#e61e32]" />
-                <span>Watch 2026 Showreel</span>
+                <span>Explore Services</span>
+              </Link>
+
+              <Link
+                href="/#showreel"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-400 hover:text-white transition-colors whitespace-nowrap shrink-0"
+              >
+                <Play className="w-3.5 h-3.5 text-[#e61e32]" />
+                <span>Showreel</span>
               </Link>
             </div>
           </div>
@@ -66,7 +75,7 @@ export function Hero() {
                 muted
                 loop
                 playsInline
-                aria-label="QYNT Creatives promotional film sequence"
+                aria-label="QYNT Creatives full-service agency showreel sequence"
               >
                 <source
                   src="/Qynt_Creatives_promotional_sequence_202608131259.mp4"
@@ -80,17 +89,17 @@ export function Hero() {
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
                 <div>
                   <p className="text-xs font-code text-zinc-300 uppercase tracking-wider">
-                    QYNT Studio Reel · 4K Master
+                    QYNT Creatives · Noida HQ
                   </p>
                   <p className="text-sm font-medium text-white mt-0.5">
-                    Ad Films, AI Commercials & Brand Campaigns
+                    Strategy, Production, PR, Events & Web Engineering
                   </p>
                 </div>
                 <Link
-                  href="/films"
+                  href="/services/ad-films-video-production"
                   className="text-xs font-medium text-white hover:text-[#e61e32] transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1"
                 >
-                  <span>Explore Films</span>
+                  <span>Ad Films</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </div>

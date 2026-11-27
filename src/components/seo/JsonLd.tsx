@@ -1,4 +1,5 @@
 import { SITE_CONFIG } from "@/lib/seo-data";
+import { SERVICE_CATEGORIES } from "@/lib/services-data";
 
 interface JsonLdProps {
   data: Record<string, unknown> | Record<string, unknown>[];
@@ -19,16 +20,16 @@ export function buildGlobalSchema() {
   return [
     {
       "@context": "https://schema.org",
-      "@type": ["AdvertisingAgency", "LocalBusiness", "ProfessionalService"],
+      "@type": ["Organization", "AdvertisingAgency", "LocalBusiness", "ProfessionalService"],
       "@id": `${baseUrl}/#organization`,
       name: SITE_CONFIG.name,
-      alternateName: ["QYNT", "QYNT Films", "QYNT Social", "QYNT Dev"],
+      alternateName: ["QYNT", "QYNT Films", "QYNT Social", "QYNT Engineering"],
       legalName: SITE_CONFIG.legalName,
       url: baseUrl,
-      logo: `${baseUrl}/images/qynt_logo_original.png`,
+      logo: `${baseUrl}/assets/aistudio/Qynt_LOGO_fcec9fb0.jpg`,
       image: `${baseUrl}/opengraph-image`,
       description:
-        "AI-native creative agency, ad film studio, social media marketing & full-stack web engineering partner serving Delhi, Noida, Gurugram, and Greater Noida.",
+        "Full-service creative, digital marketing, performance ads, web & app development, ad films, PR, branding, podcast production, and event marketing agency in Delhi NCR & India.",
       telephone: SITE_CONFIG.phone,
       email: SITE_CONFIG.email,
       priceRange: "₹₹₹",
@@ -67,12 +68,13 @@ export function buildGlobalSchema() {
         },
       ],
       areaServed: [
+        { "@type": "Country", name: "India" },
+        { "@type": "AdministrativeArea", name: "Delhi NCR" },
         { "@type": "City", name: "Noida" },
         { "@type": "City", name: "Delhi" },
         { "@type": "City", name: "New Delhi" },
         { "@type": "City", name: "Gurugram" },
         { "@type": "City", name: "Greater Noida" },
-        { "@type": "AdministrativeArea", name: "Delhi NCR" },
       ],
       aggregateRating: {
         "@type": "AggregateRating",
@@ -84,33 +86,17 @@ export function buildGlobalSchema() {
       sameAs: [SITE_CONFIG.instagram, SITE_CONFIG.googleMapsUrl],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "QYNT Creatives Services in Delhi NCR",
-        itemListElement: [
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "QYNT Films — Ad Films, AI Commercials & CGI Production",
-              url: `${baseUrl}/films`,
-            },
+        name: "QYNT Creatives Full-Service Catalog",
+        itemListElement: SERVICE_CATEGORIES.map((service) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: service.name,
+            serviceType: service.primaryKeyword,
+            description: service.seoDescription,
+            url: `${baseUrl}/services/${service.slug}`,
           },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "QYNT Social — Social Media, Influencer Marketing & Viral Campaigns",
-              url: `${baseUrl}/social`,
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "QYNT Engineering — Next.js Web Development & Technical SEO",
-              url: `${baseUrl}/dev`,
-            },
-          },
-        ],
+        })),
       },
     },
     {
@@ -131,44 +117,45 @@ export function buildGlobalSchema() {
         {
           "@type": "SiteNavigationElement",
           position: 1,
-          name: "QYNT Films",
-          description: "Ad films, AI commercials, CGI/VFX & 700+ monthly videos in Delhi NCR.",
-          url: `${baseUrl}/films`,
+          name: "Services",
+          description:
+            "Social Media, Performance Marketing, Web Development, Ad Films, PR, Branding, Podcasts & Events.",
+          url: `${baseUrl}/services`,
         },
         {
           "@type": "SiteNavigationElement",
           position: 2,
-          name: "QYNT Social",
-          description: "Social media management, influencer partnerships & viral brand campaigns.",
-          url: `${baseUrl}/social`,
+          name: "Social Media & Digital Marketing",
+          description: "Social media strategy, Reels creation, platform marketing & community growth.",
+          url: `${baseUrl}/services/social-media-digital-marketing`,
         },
         {
           "@type": "SiteNavigationElement",
           position: 3,
-          name: "QYNT Engineering",
-          description: "Next.js web applications, digital IPs & high-ranking technical SEO.",
-          url: `${baseUrl}/dev`,
+          name: "Performance Marketing",
+          description: "Meta Ads, Google Ads, lead generation & paid campaign optimisation.",
+          url: `${baseUrl}/services/performance-marketing`,
         },
         {
           "@type": "SiteNavigationElement",
           position: 4,
-          name: "Noida Studio HQ",
-          description: "Creative & digital marketing agency headquartered in Sector 77, Noida.",
-          url: `${baseUrl}/locations/noida`,
+          name: "Website & Web App Development",
+          description: "Next.js business websites, e-commerce, custom web apps & UI/UX design.",
+          url: `${baseUrl}/services/website-web-application-development`,
         },
         {
           "@type": "SiteNavigationElement",
           position: 5,
-          name: "Delhi & Gurugram",
-          description: "Creative production and growth agency serving Delhi, Gurugram & Greater Noida.",
-          url: `${baseUrl}/locations/delhi`,
+          name: "Ad Films & Video Production",
+          description: "High-quality ad films, brand films, promotional videos & commercial production.",
+          url: `${baseUrl}/services/ad-films-video-production`,
         },
         {
           "@type": "SiteNavigationElement",
           position: 6,
-          name: "Press & Partner Kit",
-          description: "Official QYNT Creatives press kit, brand assets, and verified partner badges.",
-          url: `${baseUrl}/press-kit`,
+          name: "Public Relations, Branding, Podcasts & Events",
+          description: "PR agency in India, brand identity, video podcasts & experiential event marketing.",
+          url: `${baseUrl}/services/branding-creative-strategy`,
         },
       ],
     },

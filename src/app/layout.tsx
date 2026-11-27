@@ -4,6 +4,7 @@ import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { SmoothScroller } from "@/components/ui/SmoothScroller";
 import { JsonLd, buildGlobalSchema } from "@/components/seo/JsonLd";
+import { Analytics } from "@/components/seo/Analytics";
 import { SITE_CONFIG } from "@/lib/seo-data";
 import "./globals.css";
 
@@ -37,23 +38,27 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: "QYNT Creatives — Creative Agency in Delhi, Noida & Gurugram",
+    default: "QYNT Creatives — Digital Marketing & Creative Agency in Delhi NCR",
     template: "%s | QYNT Creatives",
   },
   description:
-    "QYNT Creatives is an AI-native creative agency, ad film studio, social growth & web engineering partner serving Noida, Delhi, Gurugram, and Greater Noida.",
+    "Full-service digital marketing agency in Delhi NCR & India: Social Media, Performance Ads, Web & App Development, Ad Films, PR, Branding, Podcasts & Events.",
   keywords: [
     "QYNT Creatives",
-    "creative agency in Noida",
-    "digital marketing agency in Noida",
-    "creative agency in Delhi",
-    "digital marketing agency in Gurugram",
-    "video production studio Greater Noida",
-    "ad film agency Delhi NCR",
-    "social media marketing Noida",
-    "influencer marketing agency Delhi",
-    "Next.js web development agency Noida",
-    "SEO agency Delhi NCR",
+    "Digital Marketing Agency in India",
+    "Digital Marketing Agency in Delhi NCR",
+    "Social Media Marketing Agency",
+    "Performance Marketing Agency",
+    "Website Development Company",
+    "Web Application Development Services",
+    "Ad Film Production Company",
+    "PR Agency in India",
+    "Branding Agency",
+    "Podcast Production Company",
+    "Event Marketing Agency",
+    "Creative Agency in Noida",
+    "Digital Marketing Agency Gurugram",
+    "Creative Agency Greater Noida",
   ],
   authors: [{ name: "QYNT Creatives", url: SITE_CONFIG.url }],
   creator: "QYNT Creatives",
@@ -61,6 +66,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }
+    : undefined,
   robots: {
     index: true,
     follow: true,
@@ -77,26 +85,26 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE_CONFIG.url,
     siteName: SITE_CONFIG.name,
-    title: "QYNT Creatives — Creative Agency in Delhi, Noida & Gurugram",
+    title: "QYNT Creatives — Digital Marketing & Creative Agency in Delhi NCR",
     description:
-      "AI-native ad film production, social media growth, and full-stack web engineering headquartered in Sector 77, Noida serving all of Delhi NCR.",
+      "Full-service creative, digital marketing & technology agency serving Noida, Delhi, Gurugram, Greater Noida, and India.",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "QYNT Creatives — Delhi NCR Creative, Film & Digital Growth Agency",
+        alt: "QYNT Creatives — Full-Service Creative, Marketing & Tech Agency in Delhi NCR",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "QYNT Creatives — Creative Agency in Delhi, Noida & Gurugram",
+    title: "QYNT Creatives — Digital Marketing & Creative Agency in Delhi NCR",
     description:
-      "700+ monthly videos, viral social campaigns & custom web platforms built for ambitious Delhi NCR brands.",
+      "Social Media, Performance Ads, Web & App Development, Ad Films, PR, Branding, Podcasts & Events across Delhi NCR and India.",
     images: ["/opengraph-image"],
   },
-  category: "Creative & Digital Marketing Agency",
+  category: "Creative, Digital Marketing & Technology Agency",
 };
 
 export default function RootLayout({
@@ -112,6 +120,7 @@ export default function RootLayout({
       <body
         className={`${bricolage.variable} ${jakarta.variable} ${jetbrains.variable} font-body antialiased bg-[#09090b] text-[#fafafa] selection:bg-[#e61e32] selection:text-white`}
       >
+        <Analytics />
         <SmoothScroller>
           <Navbar />
           {children}

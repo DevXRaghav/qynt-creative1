@@ -175,10 +175,16 @@ export default async function CityLocationPage({ params }: CityPageProps) {
                 </div>
                 <div className="mt-6 pt-4 border-t border-white/[0.06]">
                   <Link
-                    href={idx === 0 ? "/films" : idx === 1 ? "/social" : "/dev"}
+                    href={
+                      idx === 0
+                        ? "/services/ad-films-video-production"
+                        : idx === 1
+                        ? "/services/social-media-digital-marketing"
+                        : "/services/website-web-application-development"
+                    }
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-white hover:text-[#e61e32] transition-colors"
                   >
-                    <span>Explore Division</span>
+                    <span>Explore Service</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PressKitClient } from "@/components/sections/PressKitClient";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { JsonLd, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import { SITE_CONFIG } from "@/lib/seo-data";
 
@@ -38,16 +39,19 @@ export default function PressKitPage() {
           <span className="text-zinc-200">Press Kit & Partner Badges</span>
         </nav>
 
-        <div className="max-w-3xl mb-14">
-          <p className="text-xs font-code text-[#e61e32] uppercase tracking-wider mb-3">
-            Media, Backlinks & Local Authority
-          </p>
-          <h1 className="font-display font-bold text-4xl md:text-6xl text-white tracking-[-0.03em] leading-[1.05]">
-            Official QYNT Creatives Press Kit & Partner Attribution Hub.
-          </h1>
-          <p className="mt-5 text-base md:text-lg text-zinc-400 leading-relaxed">
-            Everything journalists, event partners, clients, and directory editors need to cite QYNT Creatives accurately across Noida, Delhi, Gurugram, and Greater Noida.
-          </p>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
+          <div className="max-w-3xl">
+            <p className="text-xs font-code text-[#e61e32] uppercase tracking-wider mb-3">
+              Media, Backlinks & Local Authority
+            </p>
+            <h1 className="font-display font-bold text-4xl md:text-6xl text-white tracking-[-0.03em] leading-[1.05]">
+              Official QYNT Creatives Press Kit & Partner Attribution Hub.
+            </h1>
+            <p className="mt-5 text-base md:text-lg text-zinc-400 leading-relaxed">
+              Everything journalists, event partners, clients, and directory editors need to cite QYNT Creatives accurately across Noida, Delhi, Gurugram, and Greater Noida.
+            </p>
+          </div>
+          <BrandLogo size="lg" />
         </div>
 
         <PressKitClient />
